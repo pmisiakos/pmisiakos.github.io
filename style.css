@@ -1,0 +1,110 @@
+/* Panagiotis Misiakos — personal academic site */
+:root {
+  color-scheme: light;          /* always render light, whatever the visitor's OS is set to */
+  --bg: #fbfaf7;                /* warm paper white */
+  --surface: #ffffff;
+  --text: #22252a;              /* soft near-black, easier on the eye than #000 */
+  --muted: #6b6f77;
+  --rule: #e6e3dc;
+  --accent: #1f3864;            /* deep academic blue */
+  --accent-soft: #eef1f7;
+  --maxw: 50rem;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  padding: 0 1.25rem;
+}
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 2.5rem 0 4rem; }
+
+/* ---------- header + nav ---------- */
+header.site { border-bottom: 1px solid var(--rule); padding-bottom: 1.25rem; margin-bottom: 2rem; }
+header.site h1 {
+  font-family: Charter, Georgia, "Times New Roman", serif;
+  font-size: 1.9rem; font-weight: 600; letter-spacing: -0.01em;
+  margin: 0 0 0.3rem;
+}
+header.site .role { color: var(--muted); margin: 0 0 1.25rem; font-size: 0.97rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+nav a {
+  display: inline-block; padding: 0.38rem 0.85rem;
+  border: 1px solid var(--rule); border-radius: 999px;
+  color: var(--text); text-decoration: none; font-size: 0.9rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+nav a:hover { background: var(--accent-soft); border-color: var(--accent); }
+nav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- content ---------- */
+h2 {
+  font-family: Charter, Georgia, "Times New Roman", serif;
+  font-size: 1.3rem; font-weight: 600; margin: 2.5rem 0 1rem;
+  padding-bottom: 0.35rem; border-bottom: 1px solid var(--rule);
+}
+h2:first-of-type { margin-top: 0; }
+h3 {
+  font-size: 0.82rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--muted);
+  margin: 1.8rem 0 0.7rem;
+}
+p { margin: 0 0 1rem; }
+a { color: var(--accent); }
+a:hover { text-decoration: none; }
+
+.lead { font-size: 1.05rem; }
+.intro { display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap; }
+.intro .text { flex: 1 1 22rem; min-width: 0; }
+.portrait {
+  flex: 0 0 9.5rem; width: 9.5rem; aspect-ratio: 1; border-radius: 6px;
+  background: var(--accent-soft); border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.78rem; text-align: center; padding: 0.5rem;
+  object-fit: cover;
+}
+img.portrait { padding: 0; height: auto; }
+.intro { margin-bottom: 1.5rem; }
+@media (max-width: 34rem) {
+  .intro img.portrait { order: -1; }   /* photo above the bio on phones */
+}
+
+/* paper links (PDF, arXiv, ...) under a publication entry */
+.links { font-size: 0.85rem; margin-top: 0.2rem; }
+.links a { margin-right: 0.7rem; }
+.authors .me { color: var(--text); font-weight: 600; }
+
+/* entry lists — publications, talks, teaching, students */
+ul.entries { list-style: none; margin: 0; padding: 0; }
+ul.entries > li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+ul.entries > li:last-child { border-bottom: none; }
+.title { font-weight: 600; }
+.authors, .meta { color: var(--muted); font-size: 0.93rem; }
+.venue { font-style: italic; }
+.tag {
+  display: inline-block; margin-left: 0.4rem; padding: 0.08rem 0.45rem;
+  font-size: 0.75rem; font-weight: 600; border-radius: 3px;
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--rule); vertical-align: 0.05em;
+}
+.year-row { display: flex; gap: 1.25rem; }
+.year-row .when { flex: 0 0 6.5rem; color: var(--muted); font-size: 0.93rem; }
+.year-row .what { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 34rem) {
+  .year-row { flex-direction: column; gap: 0.15rem; }
+  .year-row .when { flex: none; }
+}
+
+dl.facts { margin: 0; }
+dl.facts dt { font-weight: 600; margin-top: 0.8rem; }
+dl.facts dd { margin: 0 0 0 0; color: var(--muted); }
+
+footer.site {
+  margin-top: 3.5rem; padding-top: 1.25rem;
+  border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem;
+}
